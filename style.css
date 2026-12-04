@@ -171,3 +171,44 @@ body.modal-open{overflow:hidden}
 .return-card .reset-link{color:#d6bdb0;border-bottom-color:#9b7865}
 .reset-notice{width:min(100%,410px);margin:9px auto 0;padding:9px 12px;border-left:2px solid #d0b675;background:#0c201be8;color:#eee3ca;text-align:left;font:10px/1.55 var(--sans)}
 @media(max-width:700px){.journey{gap:4px}.journey .journey-step{display:none}.journey i{width:6px;height:2px}.journey .journey-current{margin-left:5px;font-size:8px}.return-card{gap:8px 10px}.return-card .text-button{font-size:9px}.reset-notice{font-size:9px}}
+
+/* Kurgu Köyü: swipeable streets and the shared town noticeboard. */
+.chapter-finale{max-width:980px}
+.chapter-finale h2{margin-bottom:12px}
+.village-guide{margin:9px 0 0;color:#c9c6b8;font:11px/1.6 var(--sans)}
+.village-navigation{display:flex;justify-content:space-between;gap:12px;max-width:850px;margin:8px auto 0}
+.village-navigation .text-button{color:#e0cc9b;font-size:10px}
+.village-homes{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#9d8355 transparent;padding:3px 5px 12px;touch-action:pan-x pan-y}
+.village-street{flex:0 0 min(100%,820px);scroll-snap-align:center}
+.village-more{flex:0 0 100%;align-self:center}
+.town-board{width:min(100%,940px);margin:18px auto 10px;padding:18px 22px 17px;border:1px solid #c5a76d73;background:linear-gradient(150deg,#10221bd9,#0c1b16f2);box-shadow:0 18px 48px #02080555,inset 0 0 30px #cfb16b0b;text-align:left}
+.town-board-heading{display:flex;align-items:center;gap:13px;padding-bottom:13px;border-bottom:1px solid #c5a76d45}
+.town-board-mark{position:relative;width:26px;height:32px;flex:none;border:1px solid #bea26d;background:repeating-linear-gradient(180deg,#efe3cb 0 7px,#d9c8aa 8px,#efe3cb 9px);box-shadow:3px 4px 0 #080f0c}
+.town-board-mark::before{position:absolute;top:-4px;left:10px;width:6px;height:6px;border:1px solid #f2dda4;border-radius:50%;background:#98734b;content:""}
+.town-board-kicker{margin:0 0 3px;color:#cbb37d;font:8px var(--sans);letter-spacing:.19em}
+.town-board-heading h3{margin:0;color:#f0e7d4;font:clamp(21px,3vw,29px) var(--serif)}
+.town-board-heading div>p:last-child{margin:4px 0 0;color:#c0c2b5;font:11px/1.5 var(--sans)}
+.town-board-notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:17px 2px 10px}
+.town-board-slip{position:relative;display:flex;min-height:76px;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:17px 9px 10px;border:1px solid #cbb687;background:linear-gradient(145deg,#f2e8d5,#d9c8a8);box-shadow:0 5px 12px #02080566;color:#44382b;text-align:center;transform:rotate(var(--slip-turn,-1deg));cursor:pointer;transition:transform .25s,box-shadow .25s}
+.town-board-slip::before{position:absolute;top:6px;left:calc(50% - 4px);width:7px;height:7px;border:1px solid #dfc989;border-radius:50%;background:#7f4839;box-shadow:0 1px 3px #392216;content:""}
+.town-board-slip:hover,.town-board-slip:focus-visible{z-index:1;transform:rotate(0) translateY(-3px);box-shadow:0 9px 17px #02080580}
+.town-board-slip-author{max-width:100%;overflow:hidden;color:#55392f;font:15px/1.2 var(--script);text-overflow:ellipsis;white-space:nowrap}
+.town-board-slip-caption{color:#75664f;font:8px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.town-board-slip.is-arriving{animation:board-slip-settle .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes board-slip-settle{0%{opacity:0;transform:translateY(-34px) rotate(-7deg) scale(.9)}65%{opacity:1;transform:translateY(4px) rotate(2deg)}100%{transform:rotate(var(--slip-turn,-1deg))}}
+.town-board-readout{margin:2px 0 13px;padding:14px 16px;border-left:2px solid #b89b62;background:#eee3ce;color:#3b3026;box-shadow:0 7px 18px #02080545}
+.town-board-readout p{margin:0;color:#3c3027;font:17px/1.6 var(--script);white-space:pre-wrap;overflow-wrap:anywhere}
+.town-board-readout span{display:block;margin-top:8px;color:#79503d;text-align:right;font:12px var(--serif)}
+.town-board-form{padding-top:12px;border-top:1px solid #c5a76d45}
+.town-board-form label{display:block;margin-bottom:7px;color:#e6d6b6;font:13px var(--serif)}
+.town-board-form textarea{display:block;width:100%;min-height:75px;resize:vertical;padding:10px 12px;border:1px solid #b89e69;background:#efe4d0;color:#342b23;font:15px/1.55 var(--script)}
+.town-board-form textarea:focus{outline:2px solid #d6bc7f;outline-offset:2px}
+.town-board-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.town-board-actions>span,.town-board-status{color:#c5c0b3;font:10px/1.6 var(--sans)}
+.town-board-status{min-height:16px;margin:6px 0 0;color:#e0cc9b}
+.town-board-form.is-submitting .button-primary{animation:paper-warmth .55s ease-in-out infinite alternate}
+@keyframes paper-warmth{to{box-shadow:0 0 17px #e1c47877;filter:brightness(1.08)}}
+.house-note-slip.is-arriving{animation:board-slip-settle .72s cubic-bezier(.2,.8,.2,1) both}
+.house-note-form.is-submitting .button-primary{animation:paper-warmth .55s ease-in-out infinite alternate}
+@media(max-width:700px){.village-guide{font-size:10px}.village-navigation .text-button{font-size:9px}.village-homes{gap:9px}.village-street{flex-basis:86vw;max-width:400px}.street-houses{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.town-board{margin:14px auto 8px;padding:15px 12px}.town-board-notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.town-board-heading div>p:last-child{font-size:10px}.town-board-form label{font-size:14px}.town-board-form textarea{font-size:16px}.town-board-actions .button{padding:9px 12px;font-size:10px}.town-board-status{font-size:9px}.town-board-readout p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.town-board-slip.is-arriving,.house-note-slip.is-arriving,.town-board-form.is-submitting .button-primary,.house-note-form.is-submitting .button-primary{animation:none!important}}

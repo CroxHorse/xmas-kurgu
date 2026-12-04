@@ -29,5 +29,23 @@ service cloud.firestore {
         allow update, delete: if false;
       }
     }
+
+    // Kasaba panosu herkesçe okunabilir; giriş yapmış ziyaretçiler yalnızca
+    // yeni, kısa bir not ekleyebilir. Panodaki yazılar değiştirilemez/silinemez.
+    match /townBoard/{messageId} {
+      allow get, list: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['text', 'author', 'ownerUid', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['text', 'author', 'ownerUid', 'createdAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 280
+        && request.resource.data.author is string
+        && request.resource.data.author.size() > 0
+        && request.resource.data.author.size() <= 32
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
   }
 }

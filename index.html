@@ -156,15 +156,28 @@
       <section class="chapter chapter-transition" id="chapter-7" aria-hidden="true" hidden></section>
 
       <section class="chapter chapter-finale" id="chapter-8" aria-labelledby="title-8" hidden>
-        <p class="eyebrow"><span></span> KIŞ KÖYÜNDE BİR IŞIK <span></span></p>
-        <h2 id="title-8">Yılbaşı geceniz<br><em>kutlu olsun.</em></h2>
+        <p class="eyebrow"><span></span> KURGU KÖYÜNE DÖNÜŞ <span></span></p>
+        <h2 id="title-8">Tekrar hoş geldin,<br><em id="villageWelcomeName">komşu.</em></h2>
         <div class="closing-lines" id="closingLines" aria-live="polite"></div>
         <div class="village-card">
-          <div class="village-heading"><span class="village-star">✳</span><div><h3>Kurgu Köyü</h3><p>Kurgu Dublaj'da bu yıl dileğini açanların ışıkları.</p></div><span class="village-count" id="villageCount">—</span></div>
+          <div class="village-heading"><span class="village-star" aria-hidden="true">✳</span><div><h3>Kurgu Köyü</h3><p>Karın altında, pencereleri hâlâ sıcak.</p></div><span class="village-count" id="villageCount">—</span></div>
+          <p class="village-guide">Sokakları yana kaydırarak gez. Bir eve dokununca içeri girip duvardaki notları okuyabilirsin.</p>
+          <nav class="village-navigation" id="villageNavigation" aria-label="Köy sokakları"><button class="text-button" id="streetPrevious" type="button" aria-label="Önceki sokağa git">← Önceki sokak</button><button class="text-button" id="streetNext" type="button" aria-label="Sonraki sokağa git">Sonraki sokak →</button></nav>
           <div class="village-homes" id="villageHomes" aria-live="polite"><p class="village-status" id="villageStatus">Pencerelerde ışıklar yanıyor…</p></div>
           <p class="village-privacy" id="villagePrivacy"></p>
         </div>
-        <div class="final-actions"><button class="button button-primary" id="downloadAgain" type="button">Kartımı yeniden indir <b aria-hidden="true">↓</b></button><button class="text-button" id="replayJourney" type="button">Bu kış gecesini yeniden yaşa</button></div>
+        <section class="town-board" aria-labelledby="townBoardTitle">
+          <div class="town-board-heading"><span class="town-board-mark" aria-hidden="true"></span><div><p class="town-board-kicker">MEYDAN · HERKESE AÇIK</p><h3 id="townBoardTitle">Kasaba panosu</h3><p>Bir cümle bırak; köyden geçen herkes okuyabilsin.</p></div></div>
+          <div class="town-board-notes" id="townBoardNotes" aria-live="polite"><p class="town-board-status">Pano açılıyor…</p></div>
+          <div class="town-board-readout" id="townBoardReadout" hidden><p id="townBoardMessage"></p><span id="townBoardAuthor"></span></div>
+          <form class="town-board-form" id="townBoardForm">
+            <label for="townBoardInput">Panoya yeni bir not bırak</label>
+            <textarea id="townBoardInput" maxlength="280" rows="3" placeholder="Köyden geçenlere ne söylemek istersin?"></textarea>
+            <div class="town-board-actions"><span id="townBoardCount">0 / 280</span><button class="button button-primary" type="submit">Kâğıdı panoya as</button></div>
+            <p class="town-board-status" id="townBoardStatus" role="status">Yazın ve seçtiğin ad panoda herkesçe görülebilir.</p>
+          </form>
+        </section>
+        <div class="final-actions"><button class="button button-primary" id="downloadAgain" type="button">Kartımı indir <b aria-hidden="true">↓</b></button><button class="text-button" id="replayJourney" type="button">Hikâyeyi baştan yaşa</button></div>
       </section>
     </div>
 
@@ -191,7 +204,7 @@
           <div class="night-letter-copy" id="nightLetterCopy" aria-live="polite"></div>
         </article>
       </div>
-      <button class="button button-primary" id="returnFromNightfall" type="button" hidden>Bu geceyi tamamla <b aria-hidden="true">↗</b></button>
+      <button class="button button-primary" id="returnFromNightfall" type="button" hidden>Kurgu Köyü’ne dön <b aria-hidden="true">↗</b></button>
     </section>
   </main>
   <div class="house-modal" id="houseModal" hidden role="dialog" aria-modal="true" aria-labelledby="houseModalTitle">

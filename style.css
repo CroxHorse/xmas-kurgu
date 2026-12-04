@@ -134,7 +134,7 @@
 .house-notes-empty{margin:0;color:#c9c2b4;font:12px/1.6 var(--serif)}
 .house-note-readout{margin:12px 0;padding:14px 16px;border:1px solid #c8b486;background:linear-gradient(145deg,#f4e9d4,#dfceb0);box-shadow:0 9px 20px #0004;color:#3d3228;transform:rotate(-.5deg)}
 .house-note-readout[hidden]{display:none!important}
-.house-note-readout p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.65 var(--script)}
+.house-note-readout p{margin:0;color:#35281f;font:17px/1.72 var(--sans);font-style:normal;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .house-note-form{margin-top:15px;padding-top:14px;border-top:1px solid #c5a76d70}
 .house-note-form[hidden]{display:none!important}
 .house-note-form label{display:block;margin-bottom:7px;color:#e3d1a8;font:13px var(--serif)}
@@ -192,16 +192,16 @@ body.modal-open{overflow:hidden}
 .town-board-slip{position:relative;display:flex;min-height:76px;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:17px 9px 10px;border:1px solid #cbb687;background:linear-gradient(145deg,#f2e8d5,#d9c8a8);box-shadow:0 5px 12px #02080566;color:#44382b;text-align:center;transform:rotate(var(--slip-turn,-1deg));cursor:pointer;transition:transform .25s,box-shadow .25s}
 .town-board-slip::before{position:absolute;top:6px;left:calc(50% - 4px);width:7px;height:7px;border:1px solid #dfc989;border-radius:50%;background:#7f4839;box-shadow:0 1px 3px #392216;content:""}
 .town-board-slip:hover,.town-board-slip:focus-visible{z-index:1;transform:rotate(0) translateY(-3px);box-shadow:0 9px 17px #02080580}
-.town-board-slip-author{max-width:100%;overflow:hidden;color:#55392f;font:15px/1.2 var(--script);text-overflow:ellipsis;white-space:nowrap}
+.town-board-slip-author{max-width:100%;overflow:hidden;color:#493329;font:600 15px/1.3 var(--serif);font-style:normal;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap}
 .town-board-slip-caption{color:#75664f;font:8px var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .town-board-slip.is-arriving{animation:board-slip-settle .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes board-slip-settle{0%{opacity:0;transform:translateY(-34px) rotate(-7deg) scale(.9)}65%{opacity:1;transform:translateY(4px) rotate(2deg)}100%{transform:rotate(var(--slip-turn,-1deg))}}
 .town-board-readout{margin:2px 0 13px;padding:14px 16px;border-left:2px solid #b89b62;background:#eee3ce;color:#3b3026;box-shadow:0 7px 18px #02080545}
-.town-board-readout p{margin:0;color:#3c3027;font:17px/1.6 var(--script);white-space:pre-wrap;overflow-wrap:anywhere}
+.town-board-readout p{margin:0;color:#30271f;font:17px/1.72 var(--sans);font-style:normal;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .town-board-readout span{display:block;margin-top:8px;color:#79503d;text-align:right;font:12px var(--serif)}
 .town-board-form{padding-top:12px;border-top:1px solid #c5a76d45}
 .town-board-form label{display:block;margin-bottom:7px;color:#e6d6b6;font:13px var(--serif)}
-.town-board-form textarea{display:block;width:100%;min-height:75px;resize:vertical;padding:10px 12px;border:1px solid #b89e69;background:#efe4d0;color:#342b23;font:15px/1.55 var(--script)}
+.town-board-form textarea{display:block;width:100%;min-height:75px;resize:vertical;padding:10px 12px;border:1px solid #b89e69;background:#efe4d0;color:#30271f;font:16px/1.65 var(--sans);font-style:normal;letter-spacing:0}
 .town-board-form textarea:focus{outline:2px solid #d6bc7f;outline-offset:2px}
 .town-board-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
 .town-board-actions>span,.town-board-status{color:#c5c0b3;font:10px/1.6 var(--sans)}

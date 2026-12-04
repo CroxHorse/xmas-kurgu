@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10231e">
+  <meta name="description" content="Kurgu Dublaj'ın karlı bir gecede sana ayırdığı mektup, kişisel kartpostal ve Kurgu Köyü.">
+  <title>Kışın İçinden — Kurgu Dublaj</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IM+Fell+English:ital@0;1&family=Marck+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="world" id="world">
+    <div class="landscape" id="landscape" aria-hidden="true">
+      <div class="night-sky"></div><div class="aurora"></div>
+      <div class="moon" id="moon"><span></span><i></i><b></b></div>
+      <svg class="village-art" id="villageArt" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <div class="mountain mist-back"></div><div class="mountain mist-front"></div>
+    </div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="room-frame" aria-hidden="true"><i></i><b></b></div>
+    <div class="light-string" aria-hidden="true"><svg viewBox="0 0 1200 96" preserveAspectRatio="none"><path d="M0 5 Q170 86 330 32 T650 38 T930 25 T1200 12"/><g id="bulbs"></g></svg></div>
+    <div class="hearth-glow" aria-hidden="true"></div>
+    <div class="candle candle-one" aria-hidden="true"><i></i><span></span></div>
+    <div class="candle candle-two" aria-hidden="true"><i></i><span></span></div>
+
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Kurgu Dublaj sunar: Kışın İçinden"><span class="wordmark-star">✳</span><span>Kışın İçinden</span></a>
+      <span class="topbar-divider"></span><span class="year-label">KURGU DUBLAJ SUNAR</span>
+      <div class="journey" aria-label="Yolculuk adımları">
+        <span class="journey-step active" data-step="1">01</span><i></i><span class="journey-step" data-step="2">02</span><i></i><span class="journey-step" data-step="3">03</span><i></i><span class="journey-step" data-step="4">04</span><i></i><span class="journey-step" data-step="5">05</span><i></i><span class="journey-step" data-step="6">06</span><i></i><span class="journey-step" data-step="7">07</span><i></i><span class="journey-step" data-step="8">08</span>
+        <span class="journey-current" id="journeyCurrent" aria-live="polite">1 / 8 · Mektup</span>
+      </div>
+    </header>
+
+    <div class="stage-wrap">
+      <section class="chapter active" id="chapter-1" aria-labelledby="title-1">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span></span> BU GECE SANA AİT <span></span></p>
+          <h1 id="title-1">Dışarıda kar,<br><em>içeride sana bir mektup.</em></h1>
+          <p class="intro">Bir anlığına dur. Pencerenin ardında kar usulca yağıyor.<br class="desktop-only"> Bu küçük zarf, tam sana ulaşmak için bekliyor.</p>
+        </div>
+        <div class="envelope-area">
+          <p class="chapter-caption"><span>01</span><i></i> KIŞ GECESİNDEN BİR DAVET</p>
+          <div class="envelope-wrap" id="envelopeWrap">
+            <div class="envelope-shadow"></div>
+            <div class="envelope" id="envelope">
+              <div class="letter-sheet" id="letterSheet" aria-hidden="true">
+                <span class="letter-toprule"></span>
+                <span class="letter-greeting">Sevgili <b id="letterName">sen</b>,</span>
+                <span class="letter-writing-lines"><i></i><i></i><i></i></span>
+                <span class="letter-imprint">K · 27</span>
+              </div>
+              <div class="env-back"></div><div class="env-liner"></div>
+              <div class="env-flap"></div><div class="env-front"></div>
+              <div class="env-grain"></div>
+              <svg class="seal-crack" viewBox="0 0 100 100" aria-hidden="true"><path d="M48 17 42 35 54 43 45 55 54 65 48 84"/><path d="m48 49-17 7M49 50l18 7"/></svg>
+              <span class="seal-chip seal-chip-left" aria-hidden="true"></span><span class="seal-chip seal-chip-right" aria-hidden="true"></span>
+              <div class="wax-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><radialGradient id="waxColor" cx="35%" cy="30%"><stop stop-color="#a64d43"/><stop offset=".65" stop-color="#79352f"/><stop offset="1" stop-color="#562721"/></radialGradient><filter id="waxTexture"><feTurbulence baseFrequency=".04" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></defs><path filter="url(#waxTexture)" fill="url(#waxColor)" d="M50 7c7 1 10 5 15 5 5 1 11-1 15 4s3 10 7 15 8 7 7 14 3 11 0 17-8 7-10 13-1 11-7 15-11 1-17 4-9 8-16 6-8-7-14-9-12 1-16-4-2-11-5-17-9-8-8-15 5-9 6-16-2-11 2-16 10-5 15-9 6-10 13-10 10 3 13 3Z"/><circle cx="50" cy="50" r="24" fill="none" stroke="#d7b875" stroke-opacity=".72" stroke-width="1.4"/><path d="M50 31c-10 0-16 8-16 17 0 10 7 18 16 23 9-5 16-13 16-23 0-9-6-17-16-17Zm-9 15c4-1 7-4 9-9 2 5 5 8 9 9m-18 7c4 1 7 4 9 9 2-5 5-8 9-9" fill="none" stroke="#e2c98d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="87" text-anchor="middle" fill="#e2c98d" font-size="7" letter-spacing="2">K · 27</text></svg></div>
+            </div>
+          </div>
+          <form class="name-form" id="nameForm" autocomplete="on">
+            <label for="visitorName">Bu mektubun kime sesleneceğini yaz</label>
+            <div class="name-entry"><span aria-hidden="true">✳</span><input id="visitorName" name="displayName" maxlength="32" required placeholder="Sana nasıl seslenelim?" autocomplete="given-name"><button class="button button-primary" type="submit">Mührü çöz <b aria-hidden="true">↗</b></button></div>
+            <p class="microcopy">İstediğin adı ya da sana özel bir hitabı yazabilirsin.</p>
+            <p class="microcopy opening-helper">Kartın bu cihazda aynı adla yeniden açılabilir. Adının köyde görünmesi için ayrıca onayını alacağız.</p>
+            <p class="form-error" id="formError" role="alert"></p>
+          </form>
+          <div class="visibility-choice" id="visibilityChoice" hidden>
+            <p class="choice-title">Köyde sana da bir ev ayıralım mı?</p>
+            <p class="choice-copy">Evet dersen seçtiğin ad, ışıklı bir evin penceresinde herkesçe görülecek. Hayır dersen adın paylaşılmaz; kartın yine sana özel hazırlanır.</p>
+            <div class="choice-actions"><button class="button button-secondary" id="privateChoice" type="button">Kartım özel kalsın</button><button class="button button-primary" id="publicChoice" type="button">Evet, evimde görünsün</button></div>
+          </div>
+          <div class="return-card" id="returnCard" hidden><span>Bu cihazda saklı bir kartın var.</span><button class="text-button" id="openSavedCard" type="button">Kartımı yeniden aç <b aria-hidden="true">↗</b></button><button class="text-button" id="replaySavedJourney" type="button">Yolculuğu baştan yaşa</button><button class="text-button reset-link" id="resetSavedCard" type="button">Bu cihazdaki kartı sıfırla</button></div>
+          <p class="reset-notice" id="resetNotice" role="status" hidden></p>
+        </div>
+      </section>
+
+      <section class="chapter chapter-reading" id="chapter-2" aria-labelledby="title-2" hidden>
+        <p class="eyebrow"><span></span> BİR NEFESLİK MOLA <span></span></p>
+        <h2 id="title-2">Bu yılın içinden<br><em>sana kalanlar…</em></h2>
+        <div class="prose" id="openingLines" aria-live="polite"></div>
+        <p class="reading-pause" id="readingPause">Burada acele yok. Biraz durabilirsin.</p>
+        <button class="button button-primary next-button" id="continue-2" type="button" hidden>Hediyene doğru <b aria-hidden="true">↗</b></button>
+      </section>
+
+      <section class="chapter chapter-gift" id="chapter-3" aria-labelledby="title-3" hidden>
+        <p class="eyebrow"><span></span> ŞÖMİNE IŞIĞINDA <span></span></p>
+        <h2 id="title-3">Bu da senin hediyen.</h2>
+        <p class="chapter-lede">Yılın içinden sana küçük bir şey sakladık.</p>
+        <button class="gift-button" id="giftButton" type="button" aria-label="Hediyeyi aç">
+          <svg class="gift-art" id="giftArt" viewBox="0 0 320 300" role="img" aria-label="Altın kurdeleli, bordo renkli hediye kutusu">
+            <defs><linearGradient id="boxRed" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#a7473d"/><stop offset=".48" stop-color="#79332e"/><stop offset="1" stop-color="#49231f"/></linearGradient><linearGradient id="boxLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d2b675"/><stop offset=".5" stop-color="#f0d898"/><stop offset="1" stop-color="#977342"/></linearGradient><linearGradient id="giftShine" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffe4a1" stop-opacity=".85"/><stop offset="1" stop-color="#ffe4a1" stop-opacity="0"/></linearGradient><filter id="giftShadow" x="-.3" y="-.3" width="1.6" height="1.8"><feGaussianBlur stdDeviation="8"/></filter></defs>
+            <ellipse cx="160" cy="275" rx="105" ry="14" fill="#030806" opacity=".48" filter="url(#giftShadow)"/>
+            <path class="gift-beam" d="M86 133 40 15h240l-47 118z" fill="url(#giftShine)"/>
+            <g class="gift-box"><path d="M67 127h186v132q0 8-9 8H76q-9 0-9-8Z" fill="url(#boxRed)" stroke="#bd8c53" stroke-width="2"/><path d="M141 127h38v140h-38z" fill="url(#boxLight)"/><path d="M74 156h172M74 235h172" stroke="#d0ac6c" stroke-opacity=".35"/><path d="m80 170 22-14 18 12-21 15zm139 37 17-14 13 13-19 16z" fill="#c7a569" opacity=".56"/></g>
+            <g class="gift-lid"><path d="M52 103q0-7 8-7h200q8 0 8 7v34q0 7-8 7H60q-8 0-8-7Z" fill="url(#boxRed)" stroke="#d3b373" stroke-width="2"/><path d="M141 98h38v47h-38z" fill="url(#boxLight)"/><path d="M70 106h180" stroke="#dfb976" stroke-opacity=".45"/></g>
+            <g class="gift-bow" fill="none" stroke="url(#boxLight)" stroke-width="12" stroke-linecap="round"><path d="M159 99C137 47 64 51 93 86q19 18 65 15"/><path d="M161 99c22-52 95-48 66-13q-19 18-65 15"/><path d="M160 99c-5 40-28 72-31 88 22-5 34-38 31-88m1 0c5 40 28 72 31 88-22-5-34-38-31-88" stroke-width="10"/></g>
+            <g class="gift-emboss" fill="none" stroke="#e2c98e" stroke-opacity=".72"><path d="M82 184h43m70 0h43M82 218h43m70 0h43"/><path d="m97 184 7-7 7 7-7 7zm116 34 7-7 7 7-7 7z"/></g>
+          </svg>
+          <span class="gift-halo" aria-hidden="true"></span>
+        </button>
+        <p class="chapter-lede gift-hint" id="giftHint">Kutunun üzerindeki kurdeleye dokun.</p>
+        <button class="button button-primary next-button" id="continue-3" type="button" hidden>İçindeki nota bak <b aria-hidden="true">↗</b></button>
+      </section>
+
+      <section class="chapter chapter-note" id="chapter-4" aria-labelledby="title-4" hidden>
+        <p class="eyebrow"><span></span> KAT YERLERİNİN ARASINDA <span></span></p>
+        <h2 id="title-4">Sana sakladığımız<br><em>küçük bir hatırlatma.</em></h2>
+        <div class="folded-paper" id="foldedPaper" role="button" tabindex="0" aria-expanded="false" aria-label="Katlı notu aç">
+          <span class="paper-fiber"></span><span class="paper-fold fold-a"></span><span class="paper-fold fold-b"></span>
+          <div class="note-content"><p class="note-salutation">Sevgili <b id="noteName"></b>,</p><p class="note-copy" id="noteCopy"></p><p class="note-signoff">Kış gecesinden, sana.</p><span class="note-wax" aria-hidden="true">✳</span></div>
+        </div>
+        <p class="chapter-lede note-hint" id="noteHint">Kâğıdı açmak için dokun.</p>
+        <button class="button button-primary next-button" id="continue-4" type="button" hidden>Kartpostalını gör <b aria-hidden="true">↗</b></button>
+      </section>
+
+      <section class="chapter chapter-postcard" id="chapter-5" aria-labelledby="title-5" hidden>
+        <p class="eyebrow"><span></span> BU KIŞTAN SANA KALAN <span></span></p>
+        <h2 id="title-5">Bir kart, yalnızca sana.</h2>
+        <p class="chapter-lede" id="cardHint" role="status" aria-live="polite">Tut, hafifçe eğ; yaldızlı ışık kenarından geçsin.</p>
+        <div class="postcard-scene" id="postcardScene">
+          <div class="postcard-shell" id="postcardShell" tabindex="0" role="img" aria-label="Kişiye özel 2027 kış kartpostalı">
+            <img id="postcardImage" alt="Karlı bir kış manzarası ve kişiye özel yılbaşı dileği içeren kartpostal">
+            <div class="postcard-atlas-window" id="postcardAtlasWindow" aria-hidden="true" hidden><img id="postcardAtlasImage" alt=""></div>
+            <span class="postcard-glint" aria-hidden="true"></span><span class="postcard-edge-light" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="postcard-actions"><button class="button button-primary" id="downloadCard" type="button"><span aria-hidden="true">↓</span> Kartımı sakla</button><button class="button button-secondary" id="continue-5" type="button">Geceye devam et <b aria-hidden="true">↗</b></button></div>
+        <p class="microcopy">Kartın bu cihazda hatırlanır. İndirme başlamazsa karta basılı tutup görüntüyü kaydet.</p>
+      </section>
+
+      <section class="chapter chapter-voice" id="chapter-6" aria-labelledby="title-6" hidden>
+        <p class="eyebrow"><span></span> KURGU DUBLAJ'DAN SANA <span></span></p>
+        <h2 id="title-6">Sana söyleyeceklerimiz<br><em>var, <span id="voiceName">sen</span>.</em></h2>
+        <p class="voice-intro">Kurgu Dublaj'dan sana sesli bir mesaj var. Uzun zamandır içimizde tuttuğumuz birkaç teşekkür, bu küçük postanın içinde sana ulaşmayı bekliyor. Zarfı açıp kaydı kendi hızında dinleyebilirsin.</p>
+        <button class="button button-primary voice-open-button" id="openVoiceLetter" type="button">Postadaki mesajı aç <b aria-hidden="true">↗</b></button>
+        <div class="voice-letter" id="voiceLetter" hidden>
+          <svg class="voice-envelope-art" viewBox="0 0 460 220" role="img" aria-label="İçinden ses kaydı çıkan krem renkli yılbaşı zarfı">
+            <defs><linearGradient id="voicePaper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5ecd9"/><stop offset="1" stop-color="#d7c4a1"/></linearGradient><linearGradient id="voiceWax" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#91483e"/><stop offset="1" stop-color="#552923"/></linearGradient><filter id="voiceShadow" x="-.2" y="-.2" width="1.4" height="1.6"><feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#050b08" flood-opacity=".48"/></filter></defs>
+            <g filter="url(#voiceShadow)"><path d="M42 63q0-10 13-10h350q13 0 13 10v118q0 12-13 12H55q-13 0-13-12Z" fill="url(#voicePaper)" stroke="#b99a60" stroke-width="2"/><path d="m45 67 185 95L415 67v111H45Z" fill="#c9b58f"/><path d="M42 65 230 147 43 189Z" fill="#e0d0b1"/><path d="m418 65-188 82 187 42Z" fill="#b19b73"/><path class="voice-envelope-flap" d="m43 65 187 92L417 65 230 35Z" fill="#eee2c8" stroke="#b99a60" stroke-width="2"/><circle cx="230" cy="137" r="20" fill="url(#voiceWax)" stroke="#d7bd7e" stroke-width="2"/><path d="M220 137h20m-10-10v20" stroke="#efdfb7" stroke-width="1.7"/></g>
+          </svg>
+          <div class="voice-player" aria-label="Kurgu Dublaj sesli mesaj oynatıcısı">
+            <p class="voice-track-title">Kurgu Dublaj'dan, sana…</p>
+            <audio id="serverAudio" preload="none"></audio>
+            <div class="voice-controls"><button class="button button-secondary" id="serverPlay" type="button" disabled>▶ Oynat</button><button class="button button-secondary" id="serverPause" type="button" disabled>Ⅱ Durdur</button></div>
+            <input class="voice-progress" id="serverProgress" type="range" min="0" max="100" value="0" disabled aria-label="Ses kaydında ilerle">
+            <p class="voice-status" id="voiceAudioStatus" role="status">Ses kaydı eklendiğinde bu çalar etkinleşecek.</p>
+          </div>
+        </div>
+        <button class="button button-primary next-button" id="continue-6" type="button" hidden>Devam et <b aria-hidden="true">↗</b></button>
+      </section>
+
+      <section class="chapter chapter-transition" id="chapter-7" aria-hidden="true" hidden></section>
+
+      <section class="chapter chapter-finale" id="chapter-8" aria-labelledby="title-8" hidden>
+        <p class="eyebrow"><span></span> KIŞ KÖYÜNDE BİR IŞIK <span></span></p>
+        <h2 id="title-8">Yılbaşı geceniz<br><em>kutlu olsun.</em></h2>
+        <div class="closing-lines" id="closingLines" aria-live="polite"></div>
+        <div class="village-card">
+          <div class="village-heading"><span class="village-star">✳</span><div><h3>Kurgu Köyü</h3><p>Kurgu Dublaj'da bu yıl dileğini açanların ışıkları.</p></div><span class="village-count" id="villageCount">—</span></div>
+          <div class="village-homes" id="villageHomes" aria-live="polite"><p class="village-status" id="villageStatus">Pencerelerde ışıklar yanıyor…</p></div>
+          <p class="village-privacy" id="villagePrivacy"></p>
+        </div>
+        <div class="final-actions"><button class="button button-primary" id="downloadAgain" type="button">Kartımı yeniden indir <b aria-hidden="true">↓</b></button><button class="text-button" id="replayJourney" type="button">Bu kış gecesini yeniden yaşa</button></div>
+      </section>
+    </div>
+
+    <footer class="bottomline"><span>YAVAŞLA · NEFES AL · BU ANI KENDİNE AYIR</span><i>✳</i><span>KURGU DUBLAJ · KIŞIN İÇİNDEN · 2027</span></footer>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false"><span aria-hidden="true">♫</span><span id="soundLabel">İlk dokunuşta ses</span></button>
+    <div class="interaction-flash" id="interactionFlash" aria-hidden="true"></div>
+    <div class="gold-dust" id="goldDust" aria-hidden="true"></div>
+    <div class="sr-only" id="liveMessage" aria-live="polite"></div>
+    <section class="nightfall" id="nightfall" hidden aria-hidden="true" aria-labelledby="nightfallTitle">
+      <div class="nightfall-star" aria-hidden="true"></div>
+      <p class="eyebrow nightfall-brand">KURGU DUBLAJ · KIŞ GECESİ · 2027</p>
+      <h2 id="nightfallTitle">Gece sessizleşirken…</h2>
+      <div class="nightfall-lines" id="nightfallLines" aria-live="polite"></div>
+      <button class="server-message-alert" id="serverMessageAlert" type="button" hidden><span>YENİ BİR MEKTUP</span><strong>Sunucu Sorumlumuz Crox'tan size bir mesaj var.</strong><i>Okumak için dokun</i></button>
+      <div class="night-message-stage" id="nightMessageStage" hidden>
+        <div class="night-envelope-wrap" id="nightEnvelope" aria-hidden="true">
+          <svg class="night-envelope" viewBox="0 0 420 280" role="img" aria-label="Bordo mum mühürlü, krem kâğıttan eski bir mektup zarfı">
+            <defs><linearGradient id="nightEnvelopePaper" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#f5ecd9"/><stop offset="1" stop-color="#d7c5a3"/></linearGradient><linearGradient id="nightEnvelopeWine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8c473b"/><stop offset=".55" stop-color="#69342e"/><stop offset="1" stop-color="#432623"/></linearGradient><filter id="nightEnvelopeShadow" x="-.2" y="-.2" width="1.4" height="1.5"><feDropShadow dx="0" dy="13" stdDeviation="10" flood-color="#000" flood-opacity=".5"/></filter></defs>
+            <g filter="url(#nightEnvelopeShadow)"><path d="M37 91q0-12 14-12h318q14 0 14 12v143q0 13-14 13H51q-14 0-14-13Z" fill="url(#nightEnvelopePaper)" stroke="#c5a76d" stroke-width="3"/><path d="M47 101 210 199l163-98v124q0 12-12 12H59q-12 0-12-12Z" fill="#c9b58f"/><path d="M37 96 185 181 44 239q-7-3-7-13Z" fill="#e2d2b3"/><path d="m383 96-148 85 141 58q7-3 7-13Z" fill="#ad9871"/><path class="envelope-flap" d="M38 94 210 20 382 94Z" fill="url(#nightEnvelopeWine)" stroke="#d0b77c" stroke-width="3"/><path d="M38 94 210 190 382 94" fill="none" stroke="#e3c88c" stroke-opacity=".62" stroke-width="2"/><circle cx="210" cy="164" r="24" fill="#7b342e" stroke="#d4b878" stroke-width="2"/><path d="M210 151v25m-11-13h22" stroke="#f0dbab" stroke-width="2" stroke-linecap="round"/></g>
+          </svg>
+        </div>
+        <article class="night-letter" id="nightLetter" hidden>
+          <p class="night-letter-kicker">KURGU DUBLAJ · KIŞ GECESİNDEN BİR MEKTUP</p>
+          <div class="night-letter-copy" id="nightLetterCopy" aria-live="polite"></div>
+        </article>
+      </div>
+      <button class="button button-primary" id="returnFromNightfall" type="button" hidden>Bu geceyi tamamla <b aria-hidden="true">↗</b></button>
+    </section>
+  </main>
+  <div class="house-modal" id="houseModal" hidden role="dialog" aria-modal="true" aria-labelledby="houseModalTitle">
+    <button class="house-modal-close" id="closeHouseModal" type="button" aria-label="Evi kapat">×</button>
+    <div class="house-room-frame"><img class="house-room" src="assets/winter-home-interior.png" alt="Şöminesi ve yılbaşı ağacı olan sıcak bir ahşap ev içi"></div>
+    <section class="house-note-panel"><p class="house-room-kicker">KURGU KÖYÜ · SICAK BİR PENCERE</p><h2 id="houseModalTitle">Bir evin içi</h2><p class="house-room-copy" id="houseModalCopy"></p><div class="house-notes" id="houseNotes" aria-live="polite"></div><div class="house-note-readout" id="houseNoteReadout" hidden></div><form class="house-note-form" id="houseNoteForm" hidden><label for="houseNoteInput">Bu evin duvarına kısa bir not bırak</label><textarea id="houseNoteInput" maxlength="280" rows="3" placeholder="İçinden geldiği gibi yaz…"></textarea><div class="house-note-actions"><span id="houseNoteCount">0 / 280</span><button class="button button-primary" type="submit">Notumu as</button></div><p class="house-note-status" id="houseNoteStatus" role="status"></p></form><p class="house-owner-hint" id="houseOwnerHint"></p></section>
+  </div>
+  <audio id="backgroundMusic" src="assets/winter-background.mp3" loop preload="none"></audio>
+  <script src="assets/card-atlas-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

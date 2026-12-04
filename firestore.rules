@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /wishHomes/{homeId} {
+      // Everyone may view village homes. A signed-in anonymous owner may
+      // create a home once; home names and owners can never be edited/deleted.
+      allow get, list: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['name', 'ownerUid', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 32
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+
+      match /notes/{noteId} {
+        allow get, list: if true;
+        allow create: if request.auth != null
+          && get(/databases/$(database)/documents/wishHomes/$(homeId)).data.ownerUid == request.auth.uid
+          && request.resource.data.keys().hasAll(['text', 'ownerUid', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['text', 'ownerUid', 'createdAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 280
+          && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.createdAt is timestamp;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

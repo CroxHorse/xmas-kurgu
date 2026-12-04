@@ -343,5 +343,5 @@
   window.addEventListener('resize',sizeSnow,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&snowFrame)cancelAnimationFrame(snowFrame);else if(!reduced)snowFrame=requestAnimationFrame(snow);});
   buildLandscape();sizeSnow();if(!reduced)snowFrame=requestAnimationFrame(snow);else snow(0);
-  try{const last=localStorage.getItem(LAST_KEY);if(last){$('#visitorName').value=last;$('#returnCard').hidden=false;}}catch(_){}
+  try{const last=localStorage.getItem(LAST_KEY);if(last){$('#visitorName').value=last;profile=loadProfile(last);if(profile){pendingName=profile.name;$('#returnCard').hidden=true;enterVillage();}else{$('#returnCard').hidden=false;}}}catch(_){}
 })();

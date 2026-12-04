@@ -2,7 +2,7 @@
   'use strict';
   const FIREBASE={projectId:'xmas-681af',apiKey:'AIzaSyDlZO-9GbfOkw6BVpkwwNLrkWdPgakJi_s'};
   const SERVER_AUDIO_SRC='';
-  const PROFILE_PREFIX='winter-letter-profile-v2:',LAST_KEY='winter-letter-last-name-v2';
+  const PROFILE_PREFIX='winter-letter-profile-v2:',LAST_KEY='winter-letter-last-name-v2',MUSIC_MUTED_KEY='winter-letter-music-muted-v1';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
   const OPENING=[
@@ -137,7 +137,7 @@
     {paper:'#eee5d2',dark:'#18343a',sky:'#112c3e',dusk:'#cfb789',pine:'#183a37',pine2:'#285047',snow:'#dce4df',gold:'#c09e58',red:'#8a473a',ink:'#313d3b'},
     {paper:'#efe2ca',dark:'#4a3227',sky:'#49343a',dusk:'#d4a56c',pine:'#173a2e',pine2:'#2d5140',snow:'#e9e1cf',gold:'#c19a4e',red:'#873c31',ink:'#49362b'}
   ];
-  let profile=null,pendingName='',cardCanvas=null,soundTouched=false,flakes=[],snowFrame=0,homeLimit=18,homeNames=[],homeIdentity=null,currentHouse=null,townBoardItems=[];
+  let profile=null,pendingName='',cardCanvas=null,soundTouched=false,musicMuted=false,flakes=[],snowFrame=0,homeLimit=18,homeNames=[],homeIdentity=null,currentHouse=null,townBoardItems=[];
 
   function normalize(value){return value.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR');}
   function hash(value){let h=2166136261;for(const c of value)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0;}
@@ -149,10 +149,12 @@
   function saveProfile(p){try{localStorage.setItem(profileKey(p.name),JSON.stringify(p));localStorage.setItem(LAST_KEY,p.name);}catch(_){}}
   function loadProfile(name){try{const raw=localStorage.getItem(profileKey(name));if(!raw)return null;const p=JSON.parse(raw);if(!Array.isArray(p.closing)||p.closing.length<4||p.closing.every(line=>line.length<90)){const seed=p.seed||hash(normalize(name));p.closing=sample(CLOSING,rng(seed^0x41a6),4);if(typeof p.cardArt!=='number')p.cardArt=seed%12;saveProfile(p);}return p;}catch(_){return null;}}
 
-  function soundState(on,label){$('#soundToggle').setAttribute('aria-pressed',String(on));$('#soundLabel').textContent=label||(on?'Sesi kapat':'Sesi aç');}
-  function startMusic(){const audio=$('#backgroundMusic');if(!audio.paused)return;soundTouched=true;audio.volume=.16;audio.play().then(()=>soundState(true)).catch(()=>soundState(false,'Ses açılamadı'));}
-  $('#soundToggle').addEventListener('click',()=>{const audio=$('#backgroundMusic');if(audio.paused)startMusic();else{audio.pause();soundState(false);}});
-  document.addEventListener('pointerdown',e=>{if(!soundTouched&&!e.target.closest('#soundToggle'))startMusic();},{once:true,passive:true});
+  try{musicMuted=localStorage.getItem(MUSIC_MUTED_KEY)==='true';}catch(_){}
+  function soundState(on,label){$('#soundToggle').setAttribute('aria-pressed',String(on));$('#soundLabel').textContent=label||(on?'Sesi kapat':musicMuted?'Ses kapalı':'Sesi aç');}
+  function startMusic(){if(musicMuted)return;const audio=$('#backgroundMusic');if(!audio.paused)return;soundTouched=true;audio.volume=.16;audio.play().then(()=>soundState(true)).catch(()=>soundState(false,'Ses açılamadı'));}
+  $('#soundToggle').addEventListener('click',()=>{const audio=$('#backgroundMusic');if(audio.paused){musicMuted=false;try{localStorage.removeItem(MUSIC_MUTED_KEY);}catch(_){}startMusic();}else{musicMuted=true;soundTouched=true;try{localStorage.setItem(MUSIC_MUTED_KEY,'true');}catch(_){}audio.pause();soundState(false,'Ses kapalı');}});
+  soundState(false,musicMuted?'Ses kapalı':'İlk dokunuşta ses');
+  document.addEventListener('pointerdown',e=>{if(!soundTouched&&!musicMuted&&!e.target.closest('#soundToggle'))startMusic();},{once:true,passive:true});
   $('#backgroundMusic').addEventListener('error',()=>soundState(false,'Ses açılamadı'));
 
   function sizeSnow(){const canvas=$('#snow'),dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';canvas.getContext('2d').setTransform(dpr,0,0,dpr,0,0);const n=reduced?32:Math.min(135,Math.round(innerWidth*innerHeight/10000));flakes=Array.from({length:n},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:i%3===0?2.3:i%3===1?1.4:.75,v:i%3===0?.6:i%3===1?.34:.17,p:Math.random()*6.28,d:i%3}));}
